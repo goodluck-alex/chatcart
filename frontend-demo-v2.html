@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>ChatCart — Modern Classifieds · Uganda</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<script>
+tailwind.config = {
+  theme: { extend: {
+    fontFamily: { sans: ['"Plus Jakarta Sans"', 'Inter', 'ui-sans-serif','system-ui'] },
+    colors: { 
+      cc: '#00b14f',
+      ccdark:'#0b1b1a',
+      ccink:'#122423',
+      ccmint:'#e8fbf1',
+      ccyellow:'#ffd23f',
+      ccsoft:'#f4f6f5',
+      ccmuted:'#687774'
+    },
+    boxShadow: {
+      'card': '0 2px 14px rgba(16,40,36,.07)',
+      'cardh': '0 10px 30px rgba(16,40,36,.10)',
+      'fab': '0 8px 24px rgba(0,177,79,.35)'
+    }
+  }}
+}
+</script>
+<style>
+*{ -webkit-tap-highlight-color: transparent }
+body{font-family:"Plus Jakarta Sans",Inter,system-ui;background:#f7f8f7;color:#122423}
+.line2{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.no-scrollbar::-webkit-scrollbar{display:none}
+.no-scrollbar{ -ms-overflow-style:none; scrollbar-width:none }
+.safe-b{ padding-bottom: max(0.75rem, env(safe-area-inset-bottom)) }
+</style>
+<meta name="theme-color" content="#0b1b1a">
+<meta property="og:title" content="ChatCart – Modern AI Classifieds Uganda">
+<meta property="og:description" content="Buy & sell direct. AI verified. Trust scored.">
+</head>
+<body class="antialiased">
+<!-- TOP APP BAR -->
+<header class="sticky top-0 z-40 bg-ccdark text-white border-b border-white/5 backdrop-blur">
+  <div class="max-w-[1220px] mx-auto px-4 sm:px-6">
+    <div class="h-[62px] sm:h-[68px] flex items-center gap-3">
+      <!-- logo -->
+      <div class="flex items-center gap-[10px] min-w-0">
+        <div class="w-9 h-9 rounded-[12px] bg-cc flex items-center justify-center font-[800] text-[17px] text-white">C</div>
+        <div class="leading-tight">
+          <div class="text-[19px] font-[800] tracking-[-0.015em]"><span class="text-cc">Chat</span>Cart</div>
+          <div class="text-[10px] text-white/55 -mt-[2px] hidden sm:block">UG • AI classifieds</div>
+        </div>
+      </div>
+      <!-- desktop search -->
+      <div class="hidden lg:flex flex-1 justify-center">
+        <div class="w-full max-w-[640px] relative">
+          <input id="qDesktop" class="w-full bg-white/[0.09] border border-white/[0.10] focus:border-cc/50 focus:bg-white/[0.13] transition rounded-[16px] pl-11 pr-[115px] py-[12px] text-[14px] placeholder-white/50 outline-none" placeholder="Search: Used Toyota Premio under 30M in Mbarara">
+          <svg class="absolute left-3.5 top-[13px] w-[18px] h-[18px] text-white/50" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+          <button class="absolute right-[6px] top-[6px] bg-cc text-white text-[13px] font-[700] px-4 py-[7px] rounded-[11px]">AI Find</button>
+        </div>
+      </div>
+      <!-- right -->
+      <div class="flex items-center gap-2 sm:gap-3 ml-auto">
+        <button class="hidden sm:flex items-center gap-1.5 text-[13px] text-white/85 bg-white/[0.07] hover:bg-white/[0.12] px-3 py-[7px] rounded-full border border-white/[0.08]">
+          <span>📍</span><span>Kampala</span><span class="opacity-60">▾</span>
+        </button>
+        <button class="w-9 h-9 rounded-full bg-white/[0.08] hover:bg-white/[0.14] flex items-center justify-center relative">
+          <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+          <span class="absolute top-[7px] right-[8px] w-[7px] h-[7px] bg-ccyellow rounded-full"></span>
+        </button>
+        <button class="w-9 h-9 rounded-full overflow-hidden ring-2 ring-white/[0.15]">
+          <img src="https://i.pravatar.cc/60?img=13" class="w-full h-full object-cover" alt="">
+        </button>
+      </div>
+    </div>
+    <!-- mobile search -->
+    <div class="lg:hidden pb-[13px] -mt-[2px]">
+      <div class="relative">
+        <input class="w-full bg-white/[0.09] border border-white/[0.11] rounded-[15px] pl-10 pr-10 py-[11px] text-[14px] placeholder-white/55 outline-none" placeholder="Search cars, phones, property…">
+        <svg class="absolute left-3 top-[12px] w-[17px] h-[17px] text-white/50" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+        <button class="absolute right-[8px] top-[7px] text-[11px] font-[700] text-cc bg-ccmint px-[10px] py-[5px] rounded-[9px]">AI</button>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main class="max-w-[1220px] mx-auto px-4 sm:px-6 pb-28 lg:pb-14">
+  <!-- category rail -->
+  <div class="pt-4 sm:pt-6">
+    <div class="flex items-center justify-between mb-3">
+      <h2 class="text-[13px] font-[700] tracking-wide text-ccmuted uppercase">Browse categories</h2>
+      <a class="text-[12px] font-[700] text-cc">All 18 →</a>
+    </div>
+    <div class="no-scrollbar overflow-x-auto -mx-4 px-4 sm:mx-0 sm:px-0">
+      <div class="flex gap-[11px] sm:grid sm:grid-cols-6 lg:grid-cols-12 sm:gap-[12px]" id="catRail"></div>
+    </div>
+  </div>
+
+  <!-- smart filters -->
+  <div class="mt-4 flex gap-[8px] overflow-x-auto no-scrollbar -mx-4 px-4 sm:mx-0 sm:px-0 text-[12.5px] font-[600]">
+    <button class="whitespace-nowrap bg-ccink text-white px-[14px] py-[8px] rounded-full">For you</button>
+    <button class="whitespace-nowrap bg-white border border-[#dde4e2] px-[14px] py-[8px] rounded-full hover:border-cc/30">Nearby</button>
+    <button class="whitespace-nowrap bg-white border border-[#dde4e2] px-[14px] py-[8px] rounded-full">Under 1M</button>
+    <button class="whitespace-nowrap bg-white border border-[#dde4e2] px-[14px] py-[8px] rounded-full">Verified stores</button>
+    <button class="whitespace-nowrap bg-white border border-[#dde4e2] px-[14px] py-[8px] rounded-full">New today</button>
+    <button class="whitespace-nowrap bg-white border border-[#dde4e2] px-[14px] py-[8px] rounded-full">Vehicles</button>
+    <button class="whitespace-nowrap bg-white border border-[#dde4e2] px-[14px] py-[8px] rounded-full">Property</button>
+  </div>
+
+  <!-- featured strip -->
+  <div class="mt-[22px] bg-gradient-to-r from-ccmint via-white to-white border border-[#d7f2e2] rounded-[22px] px-[16px] sm:px-[22px] py-[15px] flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+    <div class="flex items-start gap-3">
+      <div class="w-10 h-10 rounded-[13px] bg-cc text-white flex items-center justify-center font-[800]">AI</div>
+      <div>
+        <div class="font-[800] text-[15px]">AI Listing Assistant is live</div>
+        <div class="text-[12.5px] text-ccmuted">Photo → title, description, price, category • scam & duplicate guard</div>
+      </div>
+    </div>
+    <button onclick="openPost()" class="text-[12.5px] font-[700] bg-ccink text-white px-[15px] py-[9px] rounded-[12px] whitespace-nowrap">Try free →</button>
+  </div>
+
+  <!-- listings grid -->
+  <div class="mt-[22px] flex items-baseline justify-between">
+    <h3 class="text-[18px] sm:text-[20px] font-[800] tracking-[-0.01em]">Recommended for you</h3>
+    <div class="text-[12px] text-ccmuted hidden sm:block">Kampala • 2.4k new today</div>
+  </div>
+
+  <div id="grid" class="mt-3 grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-[12px] sm:gap-[16px]"></div>
+
+  <!-- load more -->
+  <div class="flex justify-center mt-7">
+    <button class="text-[13px] font-[650] px-5 py-[11px] rounded-[14px] border border-[#dde4e2] bg-white hover:border-cc/40">Load more • infinite scroll ready</button>
+  </div>
+
+  <!-- stores -->
+  <div class="mt-11">
+    <div class="flex items-center justify-between mb-3">
+      <h3 class="text-[18px] font-[800]">Verified Business Stores</h3>
+      <a class="text-[12.5px] font-[700] text-cc">Open your store →</a>
+    </div>
+    <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-[14px]" id="stores"></div>
+  </div>
+
+  <!-- product detail (modern sheet) -->
+  <div id="detailSheet" class="fixed inset-0 z-[60] hidden">
+    <div class="absolute inset-0 bg-ccink/55" onclick="closeDetail()"></div>
+    <div class="absolute inset-x-0 bottom-0 lg:inset-y-0 lg:right-0 lg:left-auto lg:w-[1040px] bg-[#f7f8f7] rounded-t-[24px] lg:rounded-none shadow-2xl max-h-[92vh] lg:max-h-none overflow-auto">
+      <div class="sticky top-0 bg-[#f7f8f7]/95 backdrop-blur border-b border-[#e5ece9] px-4 sm:px-8 py-[13px] flex items-center justify-between z-10">
+        <div class="text-[12px] text-ccmuted">Vehicles • Mbarara • ID #CC-28419</div>
+        <button onclick="closeDetail()" class="text-[13px] font-[650] px-3 py-[6px] rounded-[10px] border bg-white">✕ Close</button>
+      </div>
+      <div class="px-4 sm:px-8 py-5 lg:py-7 grid lg:grid-cols-[1.14fr_.86fr] gap-6 lg:gap-8">
+        <!-- gallery -->
+        <div>
+          <div class="relative rounded-[20px] overflow-hidden bg-white shadow-card">
+            <img id="dHero" src="https://picsum.photos/seed/premiol/1000/740" class="w-full aspect-[4/3] object-cover">
+            <div class="absolute left-3 top-3 bg-ccyellow text-ccink text-[11px] font-[800] px-[10px] py-[5px] rounded-full shadow">FEATURED</div>
+            <div class="absolute right-3 top-3 bg-white/96 backdrop-blur px-[10px] py-[5px] rounded-full text-[11px] font-[650] text-ccmuted">1 / 5</div>
+          </div>
+          <div class="flex gap-[9px] mt-[10px] overflow-x-auto no-scrollbar">
+            <img class="w-[88px] h-[68px] object-cover rounded-[12px] ring-2 ring-cc" src="https://picsum.photos/seed/premiol/200/150">
+            <img class="w-[88px] h-[68px] object-cover rounded-[12px] opacity-90 hover:opacity-100 cursor-pointer" src="https://picsum.photos/seed/p2b/200/150">
+            <img class="w-[88px] h-[68px] object-cover rounded-[12px] opacity-90 hover:opacity-100 cursor-pointer" src="https://picsum.photos/seed/p3b/200/150">
+            <img class="w-[88px] h-[68px] object-cover rounded-[12px] opacity-90 hover:opacity-100 cursor-pointer" src="https://picsum.photos/seed/p4b/200/150">
+            <img class="w-[88px] h-[68px] object-cover rounded-[12px] opacity-90 hover:opacity-100 cursor-pointer" src="https://picsum.photos/seed/p5b/200/150">
+          </div>
+          <!-- specs -->
+          <div class="mt-5 bg-white rounded-[18px] border border-[#e7ecea] p-5 shadow-card">
+            <div class="font-[750] mb-3">Specifications</div>
+            <div class="grid grid-cols-2 gap-x-6 gap-y-[10px] text-[13.5px]" id="specs"></div>
+          </div>
+        </div>
+
+        <!-- right column -->
+        <div class="space-y-[14px]">
+          <div class="bg-white rounded-[20px] border border-[#e7ecea] p-[18px] sm:p-[22px] shadow-card">
+            <h1 class="text-[22px] sm:text-[24px] font-[800] tracking-[-0.012em] leading-snug">Toyota Premio 2015 – Clean, Duty Paid</h1>
+            <div class="text-[12.5px] text-ccmuted mt-1">Mbarara • Posted 4h ago • 342 views • 18 saves</div>
+            <div class="mt-3 flex items-end gap-3 flex-wrap">
+              <div class="text-[28px] font-[800] tracking-[-0.015em] text-ccink">UGX 28,000,000</div>
+              <div class="text-[11.5px] font-[700] px-[9px] py-[4px] rounded-full bg-ccmint text-cc border border-[#c8f0d8]">Negotiable</div>
+            </div>
+
+            <div class="grid grid-cols-1 gap-[9px] mt-[16px]">
+              <button class="w-full bg-cc text-white font-[750] text-[15px] py-[13px] rounded-[14px] shadow-fab">Chat with seller</button>
+              <button class="w-full bg-[#111d1c] text-white font-[650] text-[14px] py-[12px] rounded-[14px]">WhatsApp • instant</button>
+              <div class="grid grid-cols-3 gap-[8px]">
+                <button class="border border-[#dde4e2] bg-white rounded-[13px] py-[10px] text-[13px] font-[600]">Call</button>
+                <button class="border border-[#dde4e2] bg-white rounded-[13px] py-[10px] text-[13px] font-[600]">Save</button>
+                <button class="border border-[#dde4e2] bg-white rounded-[13px] py-[10px] text-[13px] font-[600]">Share</button>
+              </div>
+            </div>
+
+            <!-- seller -->
+            <div class="mt-4 pt-4 border-t border-[#eef2f0] flex gap-[12px]">
+              <img src="https://i.pravatar.cc/100?img=59" class="w-12 h-12 rounded-[14px] object-cover">
+              <div class="flex-1 min-w-0">
+                <div class="font-[750] text-[15px]">Ivan M. <span class="text-[11px] text-white bg-[#2270f5] px-[7px] py-[2px] rounded-full align-middle ml-1">✓ ID</span></div>
+                <div class="text-[12px] text-ccmuted">Trust 84 / 100 • 2 yrs on ChatCart • ~18 min response</div>
+                <div class="flex gap-[6px] mt-[7px] text-[10.5px]">
+                  <span class="bg-ccmint text-[#0a6a3b] px-[8px] py-[3px] rounded-full font-[650]">Phone ✓</span>
+                  <span class="bg-ccmint text-[#0a6a3b] px-[8px] py-[3px] rounded-full font-[650]">Email ✓</span>
+                  <span class="bg-[#fff7d6] text-[#8a6300] px-[8px] py-[3px] rounded-full font-[650]">12 reviews</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="bg-white rounded-[18px] border border-[#e7ecea] p-[16px] shadow-card">
+            <div class="text-[13.5px] font-[750] mb-2">Description</div>
+            <p class="text-[14px] leading-relaxed text-[#2a3b38]">
+              Neat Toyota Premio 2015, 1.8L, automatic, 98,000 km genuine. Duty fully paid, logbook ready.
+              First body paint, AC chilling, clean interior. Located Mbarara town. Inspect any time.
+              <br><br>
+              <span class="text-ccmuted text-[12.5px]">AI quality 91/100 • scam risk 6% LOW • no duplicate found</span>
+            </p>
+            <div class="flex flex-wrap gap-[7px] mt-3 text-[11px] text-ccmuted">
+              <span class="bg-ccsoft px-[10px] py-[4px] rounded-full">#toyota</span>
+              <span class="bg-ccsoft px-[10px] py-[4px] rounded-full">#premio</span>
+              <span class="bg-ccsoft px-[10px] py-[4px] rounded-full">#mbarara</span>
+              <span class="bg-ccsoft px-[10px] py-[4px] rounded-full">#duty-paid</span>
+              <span class="bg-ccsoft px-[10px] py-[4px] rounded-full">#automatic</span>
+            </div>
+          </div>
+
+          <div class="bg-white rounded-[18px] border border-[#e7ecea] p-[16px] shadow-card">
+            <div class="text-[13px] font-[750] mb-2">Location • Mbarara</div>
+            <div class="h-[138px] rounded-[14px] bg-gradient-to-br from-[#e8f7ee] to-[#d9f2e4] border border-[#cbe9d6] flex items-center justify-center text-[12px] text-[#2b7a4e] text-center px-4">
+              OpenStreetMap • Leaflet.js<br>−0.607, 30.654 • 1.4 km radius • 47 nearby
+            </div>
+            <div class="text-[11px] text-ccmuted mt-2">No Google Maps API cost • works offline tiles</div>
+          </div>
+
+          <div class="bg-[#fffbea] border border-[#f7e7a8] text-[12.5px] text-[#7a5b00] px-[14px] py-[11px] rounded-[14px]">
+            Safety: ChatCart never holds money. Meet in public. Verify logbook. Report suspicious listings.
+          </div>
+
+          <!-- share -->
+          <div class="flex flex-wrap gap-[7px] text-[11.5px]">
+            <span class="text-ccmuted mr-1">Share:</span>
+            <button class="px-[10px] py-[5px] rounded-full border bg-white">WhatsApp</button>
+            <button class="px-[10px] py-[5px] rounded-full border bg-white">Facebook</button>
+            <button class="px-[10px] py-[5px] rounded-full border bg-white">X</button>
+            <button class="px-[10px] py-[5px] rounded-full border bg-white">Telegram</button>
+            <button class="px-[10px] py-[5px] rounded-full border bg-white">Copy link</button>
+          </div>
+          <div class="text-[10.5px] text-ccmuted">OG • Twitter Card • Schema.org Product • chatcart.com/vehicles/toyota-premio-mbarara</div>
+        </div>
+      </div>
+      <div class="h-7 lg:h-8"></div>
+    </div>
+  </div>
+
+  <!-- AI post sheet -->
+  <div id="postSheet" class="fixed inset-0 z-[65] hidden">
+    <div class="absolute inset-0 bg-ccink/55" onclick="closePost()"></div>
+    <div class="absolute inset-x-0 bottom-0 bg-white rounded-t-[24px] shadow-2xl max-h-[88vh] overflow-auto">
+      <div class="max-w-[860px] mx-auto px-4 sm:px-8 py-5">
+        <div class="flex items-center justify-between">
+          <div class="text-[18px] font-[800]">Post with AI Assistant</div>
+          <button onclick="closePost()" class="text-[13px] px-3 py-[6px] rounded-[10px] border">Close</button>
+        </div>
+        <div class="grid md:grid-cols-2 gap-5 mt-4">
+          <div class="border-2 border-dashed border-[#cfe8d8] rounded-[18px] p-7 text-center bg-ccmint/40">
+            <div class="text-[28px]">📷</div>
+            <div class="font-[750] mt-1">Upload product photos</div>
+            <div class="text-[12px] text-ccmuted">3 free • 5 verified • auto WebP • 1200px</div>
+            <button onclick="aiDemo()" class="mt-3 bg-ccink text-white text-[12.5px] font-[700] px-4 py-[9px] rounded-[12px]">Analyze with AI</button>
+          </div>
+          <div id="aiOut" class="bg-[#f9fcfa] border border-[#dff2e7] rounded-[16px] p-[15px] text-[13.5px] leading-relaxed">
+            <div class="text-ccmuted">AI output will appear here… detects product, writes title & description, suggests category, tags, and UGX price range. Scam & duplicate screened.</div>
+          </div>
+        </div>
+        <div class="grid md:grid-cols-2 gap-4 mt-5">
+          <label class="text-[12.5px] font-[600]">Title<input class="mt-[6px] w-full border border-[#dde4e2] rounded-[13px] px-3 py-[11px] text-[14px]" value="iPhone 14 Pro 256GB – Excellent Condition"></label>
+          <label class="text-[12.5px] font-[600]">Price (UGX)<input class="mt-[6px] w-full border border-[#dde4e2] rounded-[13px] px-3 py-[11px] text-[14px]" value="3,200,000"></label>
+        </div>
+        <label class="block text-[12.5px] font-[600] mt-4">Description
+          <textarea class="mt-[6px] w-full border border-[#dde4e2] rounded-[13px] px-3 py-[11px] text-[14px] h-[110px]">Genuine Apple iPhone 14 Pro, 256GB, Deep Purple. 100% battery health, boxed with original accessories. 6 months shop warranty • Goodlex Electronics, Kampala.</textarea>
+        </label>
+        <div class="flex items-center gap-3 mt-4 safe-b">
+          <button class="bg-cc text-white font-[750] px-5 py-[12px] rounded-[14px]">Publish listing</button>
+          <button class="border px-5 py-[12px] rounded-[14px] text-[13.5px] font-[600]">Save draft</button>
+          <span class="text-[11.5px] text-ccmuted hidden sm:inline">AI assists – you approve • Scam 7% LOW</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</main>
+
+<!-- mobile bottom nav -->
+<nav class="lg:hidden fixed bottom-0 inset-x-0 z-50 bg-white/97 backdrop-blur border-t border-[#e4e9e7] safe-b">
+  <div class="max-w-[520px] mx-auto px-5 h-[64px] flex items-center justify-between text-[10.5px] font-[650] text-ccmuted">
+    <button class="flex flex-col items-center gap-[3px] text-ccink">
+      <svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+      Home
+    </button>
+    <button class="flex flex-col items-center gap-[3px]">
+      <svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+      Search
+    </button>
+    <button onclick="openPost()" class="relative -top-[14px]">
+      <div class="w-[56px] h-[56px] rounded-[18px] bg-cc text-white flex items-center justify-center shadow-fab text-[26px] font-[700]">+</div>
+      <div class="text-[10.5px] text-center mt-[4px] text-cc font-[750]">Sell</div>
+    </button>
+    <button class="flex flex-col items-center gap-[3px] relative">
+      <svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+      Chat
+      <span class="absolute -top-[2px] right-[4px] w-[8px] h-[8px] bg-[#ff4d4f] rounded-full"></span>
+    </button>
+    <button class="flex flex-col items-center gap-[3px]">
+      <svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+      Me
+    </button>
+  </div>
+</nav>
+
+<script>
+const categories = [
+  ['🚗','Vehicles','12.4k','vehicles'],
+  ['🏠','Property','3.1k','property'],
+  ['📱','Phones','8.7k','mobile-phones'],
+  ['💻','Tech','5.2k','electronics'],
+  ['🛋️','Home','2.9k','home-furniture'],
+  ['👗','Fashion','4.5k','fashion'],
+  ['💼','Jobs','1.2k','jobs'],
+  ['🌾','Agro','940','agriculture'],
+  ['🛠️','Services','2.1k','professional-services'],
+  ['🐄','Livestock','650','livestock'],
+  ['🚜','Machinery','410','machinery'],
+  ['🎁','Free','180','free-items'],
+];
+document.getElementById('catRail').innerHTML = categories.map((c,i)=>`
+  <button class="shrink-0 sm:w-auto w-[86px]">
+    <div class="w-[68px] h-[68px] sm:w-full sm:h-auto sm:aspect-square mx-auto rounded-[18px] bg-white border border-[#e3e9e6] shadow-card flex flex-col items-center justify-center sm:py-[14px] hover:border-cc/35 hover:shadow-cardh transition">
+      <div class="text-[24px] leading-none">${c[0]}</div>
+      <div class="text-[11.5px] sm:text-[12.5px] font-[700] mt-[6px]">${c[1]}</div>
+      <div class="text-[10px] text-ccmuted hidden sm:block">${c[2]}</div>
+    </div>
+  </button>
+`).join('');
+
+const listings = [
+  {t:'Toyota Premio 2015 – Clean, Duty Paid', p:'28,000,000', city:'Mbarara', time:'4h', img:'https://picsum.photos/seed/ccv1/600/460', feat:true, store:'', verified:false},
+  {t:'iPhone 14 Pro 256GB – Boxed, 100% BH', p:'3,200,000', city:'Kampala', time:'2h', img:'https://picsum.photos/seed/ccv2/600/460', feat:true, store:'Goodlex Electronics', verified:true},
+  {t:'2 Bedroom Apartment Ntinda – Bills incl.', p:'1,200,000 /mo', city:'Kampala', time:'1h', img:'https://picsum.photos/seed/ccv3/600/460', feat:false, store:'', verified:false},
+  {t:'Toyota Harrier 2018 Hybrid – Pearl', p:'95,000,000', city:'Kampala', time:'6h', img:'https://picsum.photos/seed/ccv4/600/460', feat:false, store:'Mbarara Motors', verified:true},
+  {t:'Samsung S23 Ultra 512GB – Dual SIM', p:'3,850,000', city:'Kampala', time:'30m', img:'https://picsum.photos/seed/ccv5/600/460', feat:false, store:'', verified:false},
+  {t:'Land 50x100ft – Mukono Seeta, titled', p:'45,000,000', city:'Mukono', time:'9h', img:'https://picsum.photos/seed/ccv6/600/460', feat:false, store:'', verified:false},
+  {t:'MacBook Pro M2 16GB / 512GB – 2023', p:'5,400,000', city:'Kampala', time:'5h', img:'https://picsum.photos/seed/ccv7/600/460', feat:false, store:'Goodlex Electronics', verified:true},
+  {t:'Bajaj Boxer 150 – 2024, low mileage', p:'4,300,000', city:'Jinja', time:'12h', img:'https://picsum.photos/seed/ccv8/600/460', feat:false, store:'', verified:false},
+  {t:'3BR House Bugolobi – Furnished rent', p:'2,800,000 /mo', city:'Kampala', time:'3h', img:'https://picsum.photos/seed/ccv9/600/460', feat:false, store:'', verified:false},
+  {t:'Canon EOS R6 – Lens kit + bag', p:'6,700,000', city:'Kampala', time:'7h', img:'https://picsum.photos/seed/ccv10/600/460', feat:false, store:'', verified:false},
+];
+
+function card(l, i){
+  return `<article onclick="openDetail(${i})" class="group bg-white rounded-[20px] border border-[#e6ece9] shadow-card hover:shadow-cardh hover:-translate-y-[2px] transition-all cursor-pointer overflow-hidden flex flex-col">
+    <div class="relative">
+      <img loading="lazy" src="${l.img}" alt="" class="w-full aspect-[4/3] object-cover group-hover:scale-[1.018] transition duration-500">
+      <div class="absolute inset-x-0 bottom-0 h-14 bg-gradient-to-t from-black/18 to-transparent pointer-events-none"></div>
+      ${l.feat ? `<span class="absolute left-[10px] top-[10px] bg-ccyellow text-ccink text-[10.5px] font-[800] tracking-wide px-[9px] py-[4px] rounded-full shadow">FEATURED</span>` : ``}
+      <button onclick="event.stopPropagation();fav(this)" class="absolute right-[10px] top-[10px] w-[34px] h-[34px] rounded-full bg-white/95 backdrop-blur flex items-center justify-center shadow border border-black/[0.045] text-[#42504d] hover:text-[#e5484d] transition" aria-label="save">♡</button>
+      <span class="absolute left-[10px] bottom-[10px] text-[10.5px] font-[650] bg-black/55 text-white px-[8px] py-[3px] rounded-full">${l.city} • ${l.time}</span>
+    </div>
+    <div class="p-[12px] sm:p-[13px] flex-1 flex flex-col">
+      <div class="text-[13.5px] sm:text-[14px] font-[650] leading-snug line2 min-h-[38px] sm:min-h-[40px] text-ccink">${l.t}</div>
+      <div class="mt-[7px] text-[16.5px] sm:text-[17.5px] font-[800] tracking-[-0.011em] text-ccink">UGX ${l.p}</div>
+      <div class="mt-auto pt-[8px] flex items-center justify-between text-[11.5px] text-ccmuted">
+        <span>${l.city} • ${l.time} ago</span>
+        <span class="text-[11px]">👁 342</span>
+      </div>
+      ${l.store ? `<div class="mt-[7px] text-[11.5px] text-[#32413e] truncate">${l.store} ${l.verified ? `<span class="text-[#1a73e8] font-[750]">✓</span>` : ''}</div>` : ``}
+    </div>
+  </article>`;
+}
+document.getElementById('grid').innerHTML = listings.map(card).join('');
+
+function fav(btn){ const on = btn.textContent==='♥'; btn.textContent = on?'♡':'♥'; btn.classList.toggle('text-[#e5484d]', !on); }
+
+const stores = [
+  {n:'Goodlex Electronics', t:92, l:147, v:true, c:'Phones • Laptops'},
+  {n:'Mbarara Motors Ltd', t:88, l:34, v:true, c:'Vehicles • Spares'},
+  {n:'Ntinda Property Hub', t:81, l:22, v:false, c:'Rentals • Sales'},
+];
+document.getElementById('stores').innerHTML = stores.map(s=>`
+  <a href="#" class="bg-white rounded-[18px] border border-[#e6ece9] p-[15px] shadow-card hover:shadow-cardh transition flex gap-[12px] items-start">
+    <div class="w-[52px] h-[52px] rounded-[14px] bg-ccmint flex items-center justify-center font-[800] text-ccink text-[18px]">${s.n[0]}</div>
+    <div class="flex-1 min-w-0">
+      <div class="font-[750] text-[15px] truncate">${s.n} ${s.v?'<span class="text-[10px] bg-[#e7f0ff] text-[#1a5fff] px-[7px] py-[2px] rounded-full ml-1 font-[700]">✓ Verified</span>':''}</div>
+      <div class="text-[12px] text-ccmuted">${s.c}</div>
+      <div class="text-[11.5px] text-ccmuted mt-[4px]">Trust ${s.t} • ${s.l} listings • chatcart.com/store/${s.n.toLowerCase().replace(/[^a-z]+/g,'-')}</div>
+    </div>
+    <div class="text-[11px] font-[700] text-cc">Open →</div>
+  </a>
+`).join('');
+
+const specData = [
+  ['Brand','Toyota'],['Model','Premio'],['Year','2015'],['Fuel','Petrol'],
+  ['Mileage','98,000 km'],['Transmission','Automatic'],['Color','Silver'],['Duty','Paid'],
+];
+document.getElementById('specs').innerHTML = specData.map(([k,v])=>`
+  <div class="flex justify-between border-b border-dashed border-[#ecf2ef] py-[7px]">
+    <span class="text-ccmuted">${k}</span><span class="font-[650]">${v}</span>
+  </div>
+`).join('');
+
+function openDetail(i){
+  document.getElementById('detailSheet').classList.remove('hidden');
+  document.body.style.overflow='hidden';
+}
+function closeDetail(){
+  document.getElementById('detailSheet').classList.add('hidden');
+  document.body.style.overflow='';
+}
+function openPost(){
+  document.getElementById('postSheet').classList.remove('hidden');
+  document.body.style.overflow='hidden';
+}
+function closePost(){
+  document.getElementById('postSheet').classList.add('hidden');
+  document.body.style.overflow='';
+}
+function aiDemo(){
+  document.getElementById('aiOut').innerHTML = `
+    <div class="font-[750] text-[14px] mb-1">AI Listing Assistant • 1.2s</div>
+    <div><b>Detected:</b> iPhone 14 Pro (92%)</div>
+    <div><b>Title:</b> iPhone 14 Pro 256GB – Excellent Condition</div>
+    <div><b>Category:</b> Mobile Phones → Apple</div>
+    <div><b>Tags:</b> iphone, apple, 256gb, boxed, kampala</div>
+    <div><b>Price model:</b> UGX 2,900,000 – 3,400,000</div>
+    <div class="mt-2 text-[12px] text-[#1c7a46] bg-ccmint border border-[#c8ecd6] px-[10px] py-[7px] rounded-[10px]">✓ Scam risk 7% LOW • Duplicate: none • Quality 87/100</div>
+    <button class="mt-3 bg-cc text-white text-[12.5px] font-[700] px-4 py-[8px] rounded-[11px]">Approve & continue →</button>
+  `;
+}
+
+// ESC close
+document.addEventListener('keydown', e=>{ if(e.key==='Escape'){ closeDetail(); closePost(); }});
+</script>
+</body>
+</html>

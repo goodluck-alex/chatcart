@@ -1,0 +1,16 @@
+[
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "com.chatcart.app",
+      "sha256_cert_fingerprints": [
+        "REPLACE_WITH_YOUR_RELEASE_SHA256"
+      ]
+    }
+  }
+]
+// Place at: https://chatcart.com/.well-known/assetlinks.json
+// Enables Trusted Web Activity – Play Store PWA wrapper – zero native code
+// Build TWA: npx @bubblewrap/cli init --manifest https://chatcart.com/manifest.json
+// npx @bubblewrap/cli build

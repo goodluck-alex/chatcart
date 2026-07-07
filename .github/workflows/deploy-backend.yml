@@ -1,0 +1,21 @@
+name: Deploy Backend – Render
+on:
+  push:
+    branches: [main]
+    paths: ['backend/**']
+  workflow_dispatch:
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Trigger Render Deploy
+        run: |
+          curl -X POST "${{ secrets.RENDER_DEPLOY_HOOK_URL }}"
+      - name: Wait health
+        run: |
+          for i in {1..30}; do
+            if curl -fsS https://api.chatcart.com/api >/dev/null; then echo "API UP"; exit 0; fi
+            sleep 10
+          done
+          exit 1

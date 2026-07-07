@@ -1,0 +1,46 @@
+version: '3.8'
+services:
+  postgres:
+    image: postgres:15-alpine
+    environment:
+      POSTGRES_USER: chatcart
+      POSTGRES_PASSWORD: chatcart
+      POSTGRES_DB: chatcart
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+
+  redis:
+    image: redis:7-alpine
+    ports:
+      - "6379:6379"
+
+  meilisearch:
+    image: getmeili/meilisearch:v1.6
+    environment:
+      MEILI_NO_ANALYTICS: "true"
+      MEILI_MASTER_KEY: chatcart_dev_key
+    ports:
+      - "7700:7700"
+    volumes:
+      - meili:/meili_data
+    profiles: ["search"]
+
+  backend:
+    build: ./backend
+    depends_on: [postgres, redis]
+    ports: ["4000:4000"]
+    env_file: ./backend/.env
+    volumes: ["./backend:/app", "/app/node_modules"]
+
+  frontend:
+    build: ./frontend
+    ports: ["3000:3000"]
+    env_file: ./frontend/.env.local
+    depends_on: [backend]
+    volumes: ["./frontend:/app", "/app/node_modules"]
+
+volumes:
+  pgdata:
+  meili:

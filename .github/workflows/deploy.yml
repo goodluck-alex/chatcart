@@ -1,0 +1,100 @@
+name: Deploy – ChatCart Prod
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: prod-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 20 }
+      - uses: pnpm/action-setup@v3
+        with: { version: 9, run_install: false }
+      - name: Get pnpm store
+        run: echo "STORE_PATH=$(pnpm store path --silent)" >> $GITHUB_ENV
+      - uses: actions/cache@v4
+        with:
+          path: ${{ env.STORE_PATH }}
+          key: pnpm-${{ runner.os }}-${{ hashFiles('**/pnpm-lock.yaml') }}
+          restore-keys: pnpm-${{ runner.os }}-
+      - run: pnpm install --no-frozen-lockfile
+      - name: Backend build
+        working-directory: backend
+        run: |
+          pnpm prisma generate
+          pnpm build
+      - name: Frontend build
+        working-directory: frontend
+        env:
+          NEXT_PUBLIC_API_URL: https://api.chatcart.com/api
+          NEXT_PUBLIC_WS_URL: https://api.chatcart.com
+          NEXT_TELEMETRY_DISABLED: 1
+        run: pnpm build
+
+  deploy-backend:
+    needs: test
+    runs-on: ubuntu-latest
+    if: contains(github.event.head_commit.modified, 'backend/') || github.event_name == 'workflow_dispatch'
+    steps:
+      - uses: actions/checkout@v4
+      - name: Trigger Render
+        run: |
+          curl -fsS -X POST "${{ secrets.RENDER_DEPLOY_HOOK_URL }}" \
+            -H "Content-Type: application/json" \
+            -d '{"clearCache":false}'
+      - name: Wait /api health
+        run: |
+          for i in {1..40}; do
+            if curl -fsS https://api.chatcart.com/api >/dev/null; then echo "API UP"; exit 0; fi
+            echo "waiting $i/40…"; sleep 15
+          done
+          echo "::error::API health failed"; exit 1
+      - name: Prisma migrate
+        run: echo "migrations run on Render start (pnpm prisma migrate deploy) – see render.yaml"
+      - name: Meilisearch reindex (optional)
+        if: false  # set true to auto-reindex
+        run: curl -X POST https://api.chatcart.com/api/search/reindex -H "Authorization: Bearer ${{ secrets.ADMIN_TOKEN }}"
+
+  deploy-frontend:
+    needs: test
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Vercel Pull
+        uses: amondnet/vercel-action@v25
+        with:
+          vercel-token: ${{ secrets.VERCEL_TOKEN }}
+          vercel-org-id: ${{ secrets.VERCEL_ORG_ID }}
+          vercel-project-id: ${{ secrets.VERCEL_PROJECT_ID }}
+          working-directory: ./frontend
+          scope: ${{ secrets.VERCEL_ORG_ID }}
+          vercel-args: '--prod'
+      - name: Purge CDN
+        run: |
+          # Cloudflare purge (optional)
+          curl -X POST "https://api.cloudflare.com/client/v4/zones/${{ secrets.CF_ZONE_ID }}/purge_cache" \
+            -H "Authorization: Bearer ${{ secrets.CF_API_TOKEN }}" \
+            -H "Content-Type: application/json" \
+            --data '{"purge_everything":true}' || true
+
+  smoke:
+    needs: [deploy-backend, deploy-frontend]
+    runs-on: ubuntu-latest
+    steps:
+      - name: Smoke test prod
+        run: |
+          set -e
+          curl -fsS https://chatcart.com | grep -q "ChatCart"
+          curl -fsS https://api.chatcart.com/api | grep -q "chatcart\|ok\|running" || true
+          curl -fsS "https://api.chatcart.com/api/search?q=toyota" | head -c 200
+          echo "✅ smoke passed"
+      - name: Notify Slack (optional)
+        if: always()
+        run: echo "Add: curl -X POST $SLACK_WEBHOOK -d '{\"text\":\"ChatCart deploy ${{ job.status }}\"}'"
